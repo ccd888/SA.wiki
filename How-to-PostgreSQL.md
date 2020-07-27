@@ -11,3 +11,6 @@ _host replication postgres 0.0.0.0/0 trust_
 **/etc/postgresql/11/main/postgresql.conf**
 
 _max_replication_slots = 3	# 0 was the default_
+
+www.gumpbox.com<br>
+www.duanxinsms.com<br>
