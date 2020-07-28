@@ -12,10 +12,10 @@ _host replication postgres 0.0.0.0/0 trust_
 
 _max_replication_slots = 3	# 0 was the default_
 
-1. create master db
+1. create master db<br>
 docker run --name dev_db -p 5432:5432 -e POSTGRES_USER=mydatabase -e POSTGRES_PASSWORD=mydatabase -v /tmp/postgres:/var/postgresql/data -d postgres:11
 
-2. validate the database
+2. validate the database<br>
 postgres@hacksrv:~$ psql -h 192.168.1.197 -U mydatabase -p 5432
 Password for user mydatabase:
 psql (11.8 (Ubuntu 11.8-1.pgdg18.04+1))
