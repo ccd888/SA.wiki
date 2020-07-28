@@ -12,5 +12,30 @@ _host replication postgres 0.0.0.0/0 trust_
 
 _max_replication_slots = 3	# 0 was the default_
 
+1. create master db
+docker run --name dev_db -p 5432:5432 -e POSTGRES_USER=mydatabase -e POSTGRES_PASSWORD=mydatabase -v /tmp/postgres:/var/postgresql/data -d postgres:11
+
+2. validate the database
+postgres@hacksrv:~$ psql -h 192.168.1.197 -U mydatabase -p 5432
+Password for user mydatabase:
+psql (11.8 (Ubuntu 11.8-1.pgdg18.04+1))
+Type "help" for help.
+
+mydatabase=#
+
+3. create replica
+edit pg_hba.conf
+echo 'host replication replicator 0.0.0.0/0 trust' >> /tmp/postgres/pg_hba.conf
+edit postgresql.conf
+   wal_level = host_standby
+   max_wal_senders = 3
+   hot_standby = on
+
+CREATE USER replicator REPLICATION LOGIN ENCRYPTED PASSWORD 'replpass';
+
+
+5. start slave
+docker run --name dev_slavedb -p 5432:5432 -e POSTGRES_USER=mydatabase -e POSTGRES_PASSWORD=mydatabase -v /tmp/postgresslave:/var/postgresql/data --link dev_db:db -it postgres:11
+
 www.gumpbox.com<br>
 www.duanxinsms.com<br>
