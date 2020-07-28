@@ -37,5 +37,8 @@ CREATE USER replicator REPLICATION LOGIN ENCRYPTED PASSWORD 'replpass';
 5. start slave
 docker run --name dev_slavedb -p 5432:5432 -e POSTGRES_USER=mydatabase -e POSTGRES_PASSWORD=mydatabase -v /tmp/postgresslave:/var/postgresql/data --link dev_db:db -it postgres:11
 
+## Migrate Oracle db to PostgrSQL
+ora2pg-20.0.tar
+
 www.gumpbox.com<br>
 www.duanxinsms.com<br>
